@@ -1,0 +1,32 @@
+# goose, Block's open-source agent for any model provider, over ACP
+# (`goose acp`). Windows only for now: its other builds are .tar.bz2, which
+# UNCLI doesn't unpack. Build and checksum from the ACP registry.
+id: goose
+name: goose
+agent: goose
+account: goose
+signin: elsewhere
+protocol: acp
+
+install:
+  pinned: 1.63.0
+  binary: goose
+  builds:
+    1.63.0:
+      windows/amd64:
+        url: https://github.com/block/goose/releases/download/v1.63.0/goose-x86_64-pc-windows-msvc.zip
+        sha256: 240be9523efb0ff7464435117fe97d96858ef52731aa6b96e81c50bb61809a3f
+        path: goose-package/goose.exe
+
+launch:
+  args: ["acp"]
+
+# `goose configure` picks a model provider and signs in to it. Until then,
+# `goose info` says its config file is missing.
+status:
+  args: ["info"]
+  signedOut: "(?i)config yaml:.*missing"
+  login: ["configure"]
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}

@@ -1,0 +1,42 @@
+# Gemini CLI, Google's open-source coding agent, over ACP (`gemini --acp`).
+# Installed from npm with UNCLI's own Node, every package as
+# package-lock.json pins it.
+id: gemini
+name: Gemini CLI
+agent: Gemini
+account: Google
+signin: elsewhere
+protocol: acp
+
+install:
+  pinned: 0.73.0
+  binary: gemini
+  npm:
+    package: "@google/gemini-cli"
+    script: bundle/gemini.js
+    lock: a5741acf694b71103e3ec3201399cbabec7e4ab83edbe943126fed87c0454da4
+
+# Gemini keeps its settings, sign-in and history under GEMINI_CLI_HOME:
+# UNCLI's folder, so they're UNCLI's own. It never updates itself here.
+state: true
+env:
+  GEMINI_CLI_HOME: "{state}"
+  GEMINI_CLI_DISABLE_AUTOUPDATER: "true"
+statePaths: ["{state}/.gemini/tmp"]
+
+launch:
+  args: ["--acp"]
+  model: ["--model", "{model}"]
+
+# Signing in is Gemini's own: run in a terminal, it asks how (a Google
+# account, or an API key). It has no command that says whether it's signed
+# in, so UNCLI takes it that it is; a session that isn't says so.
+status:
+  args: ["--version"]
+  signedOut: "(?i)not signed in|please sign in"
+
+capabilities:
+  thinkingEvents: true
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}

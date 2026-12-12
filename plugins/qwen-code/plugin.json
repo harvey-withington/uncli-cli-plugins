@@ -1,0 +1,4 @@
+{
+  "description": "Alibaba's open-source coding agent for Qwen models, signed in with Qwen OAuth or an API key.",
+  "homepage": "https://github.com/QwenLM/qwen-code"
+}

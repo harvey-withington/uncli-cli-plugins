@@ -1,0 +1,37 @@
+# Publishes the hub's index (every plugin, its files and status) as the
+# asset of the rolling "latest" release, which UNCLI reads, whenever the
+# plugins change on main.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UNCLI_REF: ${{ vars.UNCLI_REF || 'main' }}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Build the index
+        run: go run "github.com/harvey-withington/uncli/app/cmd/uncli-plugin@${UNCLI_REF}" index plugins index.json
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest > /dev/null 2>&1 || gh release create latest --title "The hub's index" --notes "The index UNCLI reads: every plugin in plugins/, as of the newest commit to main. Updated by the Release workflow."
+          gh release upload latest index.json --clobber

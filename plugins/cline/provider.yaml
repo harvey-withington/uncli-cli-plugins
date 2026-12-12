@@ -1,0 +1,30 @@
+# Cline's CLI, the autonomous coding agent, over ACP (`cline --acp`).
+# Installed from npm with UNCLI's own Node, every package as
+# package-lock.json pins it (its native program comes as an npm package for
+# each platform).
+id: cline
+name: Cline
+agent: Cline
+account: Cline
+signin: elsewhere
+protocol: acp
+
+install:
+  pinned: 3.0.76
+  binary: cline
+  npm:
+    package: cline
+    script: bin/cline
+    lock: b4f8919d414548bb3dad3471278589003725f3423662cced392e462dc603fb88
+
+launch:
+  args: ["--acp"]
+
+# `cline auth` signs in (a Cline account, or a model provider's key).
+status:
+  args: ["--version"]
+  signedOut: "(?i)not signed in|not authenticated"
+  login: ["auth"]
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}

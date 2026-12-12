@@ -1,0 +1,82 @@
+# Turns a "Share a plugin" or "Report" issue into a pull request: the issue's
+# body is read as data by UNCLI's tooling (nothing in it is run), the plugin's
+# folder is changed, and a maintainer reviews and merges the result.
+name: Submission
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+env:
+  UNCLI_REF: ${{ vars.UNCLI_REF || 'main' }}
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    if: contains(github.event.issue.labels.*.name, 'plugin') || contains(github.event.issue.labels.*.name, 'report')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Apply the issue
+        id: apply
+        env:
+          BODY: ${{ github.event.issue.body }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          NUMBER: ${{ github.event.issue.number }}
+          IS_REPORT: ${{ contains(github.event.issue.labels.*.name, 'report') }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          tool="github.com/harvey-withington/uncli/app/cmd/uncli-plugin@${UNCLI_REF}"
+          if [ "$IS_REPORT" = "true" ]; then
+            cmd=(report plugins "$RUNNER_TEMP/body.md" "$AUTHOR" "$NUMBER")
+          else
+            cmd=(submit plugins "$RUNNER_TEMP/body.md" "$AUTHOR")
+          fi
+          if go run "$tool" "${cmd[@]}" > "$RUNNER_TEMP/out.txt" 2> "$RUNNER_TEMP/err.txt"; then
+            echo "title=$(head -n1 "$RUNNER_TEMP/out.txt")" >> "$GITHUB_OUTPUT"
+          else
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Say what's wrong
+        if: steps.apply.outputs.failed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          {
+            echo "This couldn't be added to the hub yet:"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/err.txt"
+            echo '```'
+            echo
+            echo "Edit the issue to fix it, and it's checked again."
+          } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+          exit 1
+      - name: Open the pull request
+        if: steps.apply.outputs.failed != 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: submission/issue-${{ github.event.issue.number }}
+          title: ${{ steps.apply.outputs.title }}
+          commit-message: ${{ steps.apply.outputs.title }}
+          body: |
+            From #${{ github.event.issue.number }} by @${{ github.event.issue.user.login }}.
+
+            Closes #${{ github.event.issue.number }}
+          delete-branch: true

@@ -1,0 +1,35 @@
+name: Share a plugin
+description: Add a provider plugin to the hub, or update one. UNCLI's "Share to the hub" button fills this in.
+title: "Plugin: "
+labels: ["plugin"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing. A bot checks the manifest as UNCLI would load it and opens a pull request; a maintainer reviews it before it reaches the hub. Nothing in this issue is ever run.
+  - type: textarea
+    id: manifest
+    attributes:
+      label: Manifest
+      description: The plugin's provider.yaml, whole. For an npm plugin, the bot makes its package-lock.json.
+      render: yaml
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: What it is
+      description: One line on the CLI, as people will see it in UNCLI's list.
+      placeholder: "Acme's coding agent, signed in with your Acme account."
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage
+      description: The CLI's page (https).
+  - type: textarea
+    id: context
+    attributes:
+      label: How it was tried
+      description: Did a session work? Which platform, and anything a reviewer should know.

@@ -1,0 +1,47 @@
+# Kilo Code's CLI, the open-source coding agent for any model provider,
+# over ACP (`kilo acp`). Builds and checksums from the ACP registry.
+id: kilo
+name: Kilo Code
+agent: Kilo
+account: Kilo
+signin: elsewhere
+protocol: acp
+
+install:
+  pinned: 7.8.32
+  binary: kilo
+  builds:
+    7.8.32:
+      windows/amd64:
+        url: https://github.com/Kilo-Org/kilocode/releases/download/v7.8.32/kilo-windows-x64.zip
+        sha256: 5efa1066b4667d43aeb6a6719ff9310ada03b793ad9bc20c6bcbdff6affebf72
+        path: kilo.exe
+      darwin/arm64:
+        url: https://github.com/Kilo-Org/kilocode/releases/download/v7.8.32/kilo-darwin-arm64.zip
+        sha256: aab60d9e3b9e0e6a67c55e0bc4d044eb4eb14a905991c59f76b64a0a11d44029
+        path: kilo
+      darwin/amd64:
+        url: https://github.com/Kilo-Org/kilocode/releases/download/v7.8.32/kilo-darwin-x64.zip
+        sha256: 0bdd23fd01bf6063d58533d5b2605bfaf039bfb2b65afdfbf5bb9cfdb7737ef0
+        path: kilo
+      linux/amd64:
+        url: https://github.com/Kilo-Org/kilocode/releases/download/v7.8.32/kilo-linux-x64.tar.gz
+        sha256: 88bd622110ec61ae92661b208d495e2d53f72b43c4c6bc9b6fa5380c8d3447a4
+        path: kilo
+      linux/arm64:
+        url: https://github.com/Kilo-Org/kilocode/releases/download/v7.8.32/kilo-linux-arm64.tar.gz
+        sha256: f24e3be855255aefd5c691100de6af35c7c5fae3fb16dfdb661ea1ff501c2cd9
+        path: kilo
+
+launch:
+  args: ["acp"]
+
+# Kilo comes from OpenCode: `kilo auth login` signs in to a model provider,
+# `kilo auth list` lists the ones it has.
+status:
+  args: ["auth", "list"]
+  signedOut: "(?i)no authenticated|\\b0 credentials"
+  login: ["auth", "login"]
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}

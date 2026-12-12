@@ -1,0 +1,26 @@
+# Checks every plugin as UNCLI would load it, on each pull request and push.
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # The UNCLI ref whose tooling checks the plugins (a repository variable
+  # can name another, such as a branch not yet merged).
+  UNCLI_REF: ${{ vars.UNCLI_REF || 'main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Check the plugins
+        run: go run "github.com/harvey-withington/uncli/app/cmd/uncli-plugin@${UNCLI_REF}" check plugins

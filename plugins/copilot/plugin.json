@@ -1,0 +1,7 @@
+{
+  "description": "GitHub's coding agent, with your GitHub Copilot subscription.",
+  "homepage": "https://github.com/features/copilot/cli",
+  "maintainers": [
+    "harvey-withington"
+  ]
+}

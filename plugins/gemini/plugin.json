@@ -1,0 +1,7 @@
+{
+  "description": "Google's open-source coding agent, signed in with a Google account or a Gemini API key.",
+  "homepage": "https://geminicli.com",
+  "maintainers": [
+    "harvey-withington"
+  ]
+}

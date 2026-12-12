@@ -1,0 +1,30 @@
+# Qwen Code, Alibaba's coding agent, over ACP (`qwen --acp`). Installed
+# from npm with UNCLI's own Node, every package as package-lock.json pins it.
+id: qwen-code
+name: Qwen Code
+agent: Qwen
+account: Qwen
+signin: elsewhere
+protocol: acp
+
+install:
+  pinned: 0.29.9
+  binary: qwen
+  npm:
+    package: "@qwen-code/qwen-code"
+    script: cli-entry.js
+    lock: c9175644dc2501c33b2f71042160ab90209db18568b7cbeb4514b916d9f04cbe
+
+launch:
+  args: ["--acp"]
+  model: ["--model", "{model}"]
+
+# Signing in is Qwen Code's own: run in a terminal, it asks how (Qwen
+# OAuth, or an API key). It has no command that says whether it's signed in,
+# so UNCLI takes it that it is; a session that isn't says so.
+status:
+  args: ["--version"]
+  signedOut: "(?i)not signed in|please sign in"
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}

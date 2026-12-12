@@ -1,0 +1,67 @@
+# GitHub Copilot CLI (`copilot`), over ACP (`copilot --acp`), from GitHub's
+# own release archives, checked against the digests GitHub lists for them.
+id: copilot
+name: GitHub Copilot CLI
+agent: Copilot
+account: GitHub
+signin: device
+protocol: acp
+
+install:
+  pinned: 1.0.125
+  binary: copilot
+  builds:
+    1.0.125:
+      windows/amd64:
+        url: https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-win32-x64.zip
+        sha256: 9b1de9c353c084f037d2091d32dea5521f9e39330c3032b030fa373a81df6996
+        path: copilot.exe
+      windows/arm64:
+        url: https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-win32-arm64.zip
+        sha256: 198339dfda97375ba6a56174514776e0da8d7e78f944ee6a6c683afc6a43210b
+        path: copilot.exe
+      darwin/arm64:
+        url: https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-darwin-arm64.tar.gz
+        sha256: 9a516ad3f782ee68bc9e18d6b85e87ac4253c53cbf2e87154a9da750563b3c1b
+        path: copilot
+      darwin/amd64:
+        url: https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-darwin-x64.tar.gz
+        sha256: 6680db6edddf0af302ba8358ff0cd810db1fae9e07c301ca889ebb2c7733343a
+        path: copilot
+      linux/amd64:
+        url: https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-x64.tar.gz
+        sha256: 46e3bfbc9d783da4c7013a49cd99528a3f02aa5496ba4e7bfce6397d3f2740e5
+        path: copilot
+      linux/arm64:
+        url: https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-arm64.tar.gz
+        sha256: 8d5dd92fcebe4c68a49683710bd212fc156a791efdf2087cb07c901bc2385781
+        path: copilot
+
+# Copilot keeps its settings and sessions in COPILOT_HOME: UNCLI's folder.
+# Its sign-in goes to the system's credential store, shared with a copilot
+# you run yourself. UNCLI runs the version it pinned, never an update.
+state: true
+env:
+  COPILOT_HOME: "{state}"
+  COPILOT_AUTO_UPDATE: "false"
+statePaths: ["{state}/session-state", "{state}/logs"]
+
+launch:
+  args: ["--acp", "--no-auto-update"]
+  model: ["--model", "{model}"]
+  effort: ["--reasoning-effort", "{effort}"]
+
+# Copilot has no command that says whether it's signed in without starting
+# a session; `copilot version` says so only when its update check is
+# refused. A session started signed out fails, saying to sign in.
+status:
+  args: ["version"]
+  signedOut: "(?i)if you are not authenticated|not logged in"
+  login: ["login", "--device-code"]
+  deviceUrl: 'https://github\.com/login/device'
+
+capabilities:
+  usageReporting: true
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}

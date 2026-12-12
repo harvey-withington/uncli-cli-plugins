@@ -1,0 +1,7 @@
+{
+  "description": "OpenAI's coding agent, signed in with your ChatGPT account, through the codex-acp adapter.",
+  "homepage": "https://github.com/agentclientprotocol/codex-acp",
+  "maintainers": [
+    "harvey-withington"
+  ]
+}

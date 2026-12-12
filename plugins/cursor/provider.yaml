@@ -1,0 +1,38 @@
+# Cursor's coding agent (`cursor-agent`), over ACP (`cursor-agent acp`).
+# Cursor publishes no checksums: these were taken from its downloads on
+# 2026-12-12. On Windows it starts through cursor-agent.cmd, which runs the
+# Node that comes in the package.
+id: cursor
+name: Cursor Agent
+agent: Cursor
+account: Cursor
+signin: elsewhere
+protocol: acp
+
+install:
+  pinned: 2026.12.10
+  binary: cursor-agent
+  builds:
+    2026.12.10:
+      windows/amd64:
+        url: https://downloads.cursor.com/lab/2026.12.10-bbb5732/windows/x64/agent-cli-package.zip
+        sha256: 08e09455787ce33d6acde2095e7ebb6f815f0c46028cb99c97c5a9a59da1e39d
+        path: dist-package/cursor-agent.cmd
+      windows/arm64:
+        url: https://downloads.cursor.com/lab/2026.12.10-bbb5732/windows/arm64/agent-cli-package.zip
+        sha256: 0e29c5030c7151e4835ab76a763731d46bdebf6f3589967f13db59fe119977b6
+        path: dist-package/cursor-agent.cmd
+
+launch:
+  args: ["acp"]
+  model: ["--model", "{model}"]
+
+# `cursor-agent status` says whether it's signed in; `cursor-agent login`
+# signs in through the browser.
+status:
+  args: ["status"]
+  signedOut: "(?i)not logged in|not authenticated"
+  login: ["login"]
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}

@@ -1,0 +1,54 @@
+# OpenCode, the open-source coding agent for any model provider, over ACP
+# (`opencode acp`). Builds and checksums from the ACP registry.
+id: opencode
+name: OpenCode
+agent: OpenCode
+account: OpenCode
+signin: elsewhere
+protocol: acp
+
+install:
+  pinned: 2.5.1
+  binary: opencode
+  builds:
+    2.5.1:
+      windows/amd64:
+        url: https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-windows-x64.zip
+        sha256: 0072544b2a8bc9c8abbd866c7989bf41e70e8ff003b077acec8edbe63e7fe430
+        path: opencode.exe
+      windows/arm64:
+        url: https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-windows-arm64.zip
+        sha256: a541edc0d6fd12d8ce5c3c768edbbeb92810dc0bb7b56e44b7909a2f3b8f759c
+        path: opencode.exe
+      darwin/arm64:
+        url: https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-darwin-arm64.zip
+        sha256: f24bb17c7176a9064827b5098d953583aed4df89b01432ae99abfe3e6068e5ca
+        path: opencode
+      darwin/amd64:
+        url: https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-darwin-x64.zip
+        sha256: efc0f085c91830c1de26c9022b1e0f4e620695a66f0ff4dc6070afa0236d14a2
+        path: opencode
+      linux/amd64:
+        url: https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz
+        sha256: 44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def
+        path: opencode
+      linux/arm64:
+        url: https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-arm64.tar.gz
+        sha256: 6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372
+        path: opencode
+
+env:
+  OPENCODE_DISABLE_AUTOUPDATE: "true"
+
+launch:
+  args: ["acp"]
+
+# `opencode auth login` signs in to a model provider; `opencode auth list`
+# lists the ones it has.
+status:
+  args: ["auth", "list"]
+  signedOut: "(?i)no authenticated|\\b0 credentials"
+  login: ["auth", "login"]
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}

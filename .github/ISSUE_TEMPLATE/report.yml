@@ -1,0 +1,49 @@
+name: Report how a plugin went
+description: Say whether a plugin worked for you. UNCLI's "It works" and "It doesn't work" buttons fill this in.
+title: "Report: "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports make a plugin's status: Tested once someone says it works, Broken when the latest report says it doesn't. A report counts for the manifest as it is (its hash), so a changed plugin starts untested again.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin
+      description: Its id, the name of its folder in plugins/.
+    validations:
+      required: true
+  - type: input
+    id: works
+    attributes:
+      label: Did it work?
+      description: Yes or No.
+      placeholder: "Yes"
+    validations:
+      required: true
+  - type: input
+    id: hash
+    attributes:
+      label: Manifest hash
+      description: Filled in by UNCLI. The sha256 of the provider.yaml you ran.
+    validations:
+      required: true
+  - type: input
+    id: cli-version
+    attributes:
+      label: CLI version
+  - type: input
+    id: uncli-version
+    attributes:
+      label: UNCLI version
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: "As Go names it: windows/amd64, darwin/arm64, linux/amd64…"
+  - type: textarea
+    id: notes
+    attributes:
+      label: What happened
+      description: What worked, what didn't, and any error UNCLI showed.

@@ -1,0 +1,44 @@
+# Codex, OpenAI's coding agent, over ACP through codex-acp (the ACP
+# project's adapter, which runs the Codex CLI it depends on). Installed
+# from npm with UNCLI's own Node, every package as package-lock.json pins it.
+id: codex
+name: Codex
+agent: Codex
+account: ChatGPT
+signin: device
+protocol: acp
+
+install:
+  pinned: 2.14.0
+  binary: codex-acp
+  npm:
+    package: "@agentclientprotocol/codex-acp"
+    script: dist/index.js
+    lock: b0801448be27b20d093758cef273a8e3518efbd2b5aca3b1d9882c6892d0992b
+
+# Codex keeps its sign-in, config and sessions in CODEX_HOME: UNCLI's folder,
+# so they're UNCLI's own, apart from a codex you run yourself.
+state: true
+env:
+  CODEX_HOME: "{state}"
+statePaths: ["{state}/sessions", "{state}/log"]
+
+# codex-acp takes no arguments; the model is chosen through ACP.
+launch:
+  args: []
+
+# `codex-acp cli …` runs the Codex CLI: `login status` says "Not logged in"
+# when it isn't, and `login --device-auth` prints a link and a code.
+status:
+  args: ["cli", "login", "status"]
+  signedOut: "(?i)not logged in"
+  login: ["cli", "login", "--device-auth"]
+  deviceUrl: 'https://auth\.openai\.com/\S+'
+  deviceCode: '\b[A-Z0-9]{4,5}-[A-Z0-9]{4,5}\b'
+
+capabilities:
+  thinkingEvents: true
+  usageReporting: true
+
+tools:
+  shell: {dialect: {windows: powershell, other: bash}}
