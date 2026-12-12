@@ -14,6 +14,8 @@ permissions:
 
 env:
   UNCLI_REF: ${{ vars.UNCLI_REF || 'main' }}
+  # Straight from GitHub: a branch's newest commit, not a cached older one.
+  GOPROXY: direct
 
 concurrency:
   group: release

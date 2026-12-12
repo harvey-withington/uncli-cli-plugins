@@ -13,6 +13,8 @@ env:
   # The UNCLI ref whose tooling checks the plugins (a repository variable
   # can name another, such as a branch not yet merged).
   UNCLI_REF: ${{ vars.UNCLI_REF || 'main' }}
+  # Straight from GitHub: a branch's newest commit, not a cached older one.
+  GOPROXY: direct
 
 jobs:
   check:

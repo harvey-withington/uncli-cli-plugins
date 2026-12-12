@@ -29,11 +29,20 @@ launch:
   model: ["--model", "{model}"]
 
 # Signing in is Gemini's own: run in a terminal, it asks how (a Google
-# account, or an API key). It has no command that says whether it's signed
-# in, so UNCLI takes it that it is; a session that isn't says so.
+# account, or an API key). No command says whether it's signed in, so the
+# files its sign-in leaves do: Google's tokens, or a .env with GEMINI_API_KEY.
+# `--list-models` lists the models ("gemini-2.5-pro (gemini-2.5-pro)"), the
+# account's once signed in, a default list before.
 status:
-  args: ["--version"]
+  args: ["--list-models"]
   signedOut: "(?i)not signed in|please sign in"
+  signedInFiles:
+    - "{state}/.gemini/oauth_creds.json"
+    - "{state}/.gemini/gemini-credentials.json"
+    - "{state}/.gemini/.env"
+
+models:
+  line: '^([a-z0-9][a-z0-9.\-]*) \((.+)\)$'
 
 capabilities:
   thinkingEvents: true
