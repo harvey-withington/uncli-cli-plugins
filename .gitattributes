@@ -1,0 +1,2 @@
+# A plugin's hash is of its files' exact bytes: LF everywhere, on every checkout.
+* text=auto eol=lf
