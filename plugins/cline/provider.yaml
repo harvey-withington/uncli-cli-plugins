@@ -26,5 +26,10 @@ status:
   signedOut: "(?i)not signed in|not authenticated"
   login: ["auth"]
 
+# Its ACP handshake declares no MCP transports (3.0.76): it takes a
+# session's MCP servers over stdio only, not an app's own over HTTP.
+capabilities:
+  hostTools: false
+
 tools:
   shell: {dialect: {windows: powershell, other: bash}}
