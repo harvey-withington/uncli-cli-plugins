@@ -37,8 +37,11 @@ install:
         sha256: 6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372
         path: opencode
 
+# OpenCode writes files and runs commands without asking unless its config
+# says to ask; UNCLI answers what it asks, by the session's prompt level.
 env:
   OPENCODE_DISABLE_AUTOUPDATE: "true"
+  OPENCODE_CONFIG_CONTENT: '{"permission":{"*":"ask"}}'
 
 launch:
   args: ["acp"]
