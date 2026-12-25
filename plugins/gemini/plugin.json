@@ -1,5 +1,5 @@
 {
-  "description": "Google's open-source coding agent, signed in with a Google account or a Gemini API key.",
+  "description": "Google's open-source coding agent, with a Gemini API key or a Google Cloud project. Google no longer lets personal accounts use it: for those, use the Antigravity CLI.",
   "homepage": "https://geminicli.com",
   "maintainers": [
     "harvey-withington"

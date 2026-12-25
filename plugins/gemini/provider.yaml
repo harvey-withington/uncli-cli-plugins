@@ -17,11 +17,15 @@ install:
     lock: a5741acf694b71103e3ec3201399cbabec7e4ab83edbe943126fed87c0454da4
 
 # Gemini keeps its settings, sign-in and history under GEMINI_CLI_HOME:
-# UNCLI's folder, so they're UNCLI's own. It never updates itself here.
+# UNCLI's folder, so they're UNCLI's own. Left alone it updates itself, by
+# installing the newest with npm for the whole PC: only its own settings
+# stop it (the variable for a system-wide file wants an administrator's file).
 state: true
 env:
   GEMINI_CLI_HOME: "{state}"
-  GEMINI_CLI_DISABLE_AUTOUPDATER: "true"
+settings:
+  "{state}/.gemini/settings.json":
+    general: {enableAutoUpdate: false, enableAutoUpdateNotification: false}
 statePaths: ["{state}/.gemini/tmp"]
 
 launch:
@@ -29,8 +33,10 @@ launch:
   model: ["--model", "{model}"]
 
 # Signing in is Gemini's own: run in a terminal, it asks how (a Google
-# account, or an API key). No command says whether it's signed in, so the
-# files its sign-in leaves do: Google's tokens, or a .env with GEMINI_API_KEY.
+# account, or an API key). Since December 2026 Google refuses personal
+# accounts here, once signed in, and points to Antigravity. No command says
+# whether it's signed in, so the files its sign-in leaves do: Google's tokens,
+# or a .env with GEMINI_API_KEY.
 # `--list-models` lists the models ("gemini-2.5-pro (gemini-2.5-pro)"), the
 # account's once signed in, a default list before.
 status:
