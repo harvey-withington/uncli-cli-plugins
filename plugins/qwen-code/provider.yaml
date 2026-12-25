@@ -15,6 +15,11 @@ install:
     script: cli-entry.js
     lock: c9175644dc2501c33b2f71042160ab90209db18568b7cbeb4514b916d9f04cbe
 
+# Its sign-in and settings are the user's own (~/.qwen). Left alone it
+# updates itself; UNCLI runs the version it pinned.
+env:
+  QWEN_CODE_SKIP_UPDATE_CHECK_ONCE: "true"
+
 launch:
   args: ["--acp"]
   model: ["--model", "{model}"]

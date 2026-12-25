@@ -17,6 +17,9 @@ install:
     script: bin/cline
     lock: b4f8919d414548bb3dad3471278589003725f3423662cced392e462dc603fb88
 
+env:
+  CLINE_NO_AUTO_UPDATE: "1" # UNCLI runs the version it pinned
+
 launch:
   args: ["--acp"]
 
